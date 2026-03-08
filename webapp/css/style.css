@@ -1,0 +1,119 @@
+/*
+ * MyCar Dashboard — Rabobank Corporate Style
+ * Brand colours:  Orange #FF6200  |  Dark Blue #003D7C  |  Mid Blue #0065BD  |  White #FFFFFF
+ */
+
+/* ── Global page background ────────────────────────────────────── */
+body.sapUiBody,
+.sapUShellContainerCanvas {
+    background-color: #F4F6F9 !important;
+}
+
+/* ── Object Page header accent strip ───────────────────────────── */
+.sapUxAPObjectPageHeaderTitle {
+    border-top: 4px solid #FF6200 !important;
+}
+
+/* ── KPI Header Cards ──────────────────────────────────────────── */
+.mycarKpiArea {
+    gap: 1.25rem;
+    padding: 0.5rem 0;
+    flex-wrap: wrap;
+}
+
+.mycarKpiCard {
+    min-width: 185px;
+    padding: 1.1rem 1.5rem 1rem;
+    border-radius: 10px;
+    margin-right: 0.5rem;
+    background: #FFFFFF;
+    box-shadow: 0 1px 4px rgba(0, 61, 124, 0.10);
+}
+
+/* Card accent borders — orange / dark-blue / mid-blue */
+.mycarKpiOrange { border-left: 5px solid #FF6200; }
+.mycarKpiDBlue  { border-left: 5px solid #003D7C; }
+.mycarKpiMBlue  { border-left: 5px solid #0065BD; }
+
+.mycarKpiLabel {
+    font-size: 0.70rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #5A6A7A;
+    margin-bottom: 0.25rem;
+}
+
+.mycarKpiValue {
+    font-size: 1.9rem !important;
+    font-weight: 800 !important;
+    line-height: 1.15;
+}
+
+.mycarOrangeVal { color: #FF6200 !important; }
+.mycarDBlueVal  { color: #003D7C !important; }
+.mycarMBlueVal  { color: #0065BD !important; }
+
+.mycarKpiUnit {
+    font-size: 0.67rem;
+    color: #8A9BAD;
+    margin-top: 0.15rem;
+}
+
+/* ── Custom date range ─────────────────────────────────────────── */
+.mycarCustomDate { margin-top: 0.75rem; }
+
+/* ── Snapped KPI strip ─────────────────────────────────────────── */
+.mycarSnappedKpi { font-size: 0.82rem; color: #003D7C; }
+
+/* ── Add Fill-up button override ───────────────────────────────── */
+.sapMBtnEmphasized,
+.sapMBtnEmphasized:hover {
+    background-color: #FF6200 !important;
+    border-color: #FF6200 !important;
+    color: #FFFFFF !important;
+}
+
+/* ── Section title underlines ──────────────────────────────────── */
+.sapUxAPObjectPageSectionTitle {
+    color: #003D7C !important;
+    border-bottom: 2px solid #FF6200;
+    padding-bottom: 0.3rem;
+}
+
+/* ── Stats table ────────────────────────────────────────────────── */
+.mycarStatsRow   { align-items: flex-start; }
+.mycarStatsTable { margin-right: 1.25rem; }
+
+/* Selected row highlight — Rabobank orange tint */
+.sapMListTbl .sapMLIBSelected,
+.sapMListTbl .sapMLIBSelected:hover {
+    background-color: rgba(255, 98, 0, 0.08) !important;
+}
+.sapMListTbl .sapMLIBSelected .sapMText {
+    color: #FF6200 !important;
+    font-weight: 600;
+}
+
+/* ── Chart area ─────────────────────────────────────────────────── */
+.mycarChartBox  { padding: 0.25rem 0.5rem; min-height: 420px; position: relative; }
+.mycarChartBox canvas { display: block; }
+
+.mycarChartTitle {
+    font-size: 0.70rem !important;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #003D7C;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+    display: block;
+}
+
+/* ── Activity list items ───────────────────────────────────────── */
+.mycarActivityItem {
+    padding: 0.65rem 0.5rem;
+    gap: 0.9rem;
+}
+
+.mycarActivityIcon { margin-right: 0.75rem; flex-shrink: 0; }
+
+.mycarActivityDate { opacity: 0.5; font-size: 0.82rem; }

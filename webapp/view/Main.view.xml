@@ -1,0 +1,130 @@
+<mvc:View
+    controllerName="mycar.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+
+    <uxap:ObjectPageLayout
+        id="objectPage"
+        showAnchorBar="true"
+        upperCaseAnchorBar="false"
+        headerContentPinnable="true"
+        alwaysShowContentHeader="false">
+
+        <!-- ── Header Title ─────────────────────────────────────── -->
+        <uxap:headerTitle>
+            <uxap:ObjectPageDynamicHeaderTitle>
+                <uxap:heading>
+                    <Title id="vehicleTitle" text="MyCar" level="H2" titleStyle="H2"/>
+                </uxap:heading>
+                <uxap:expandedContent>
+                    <Label text="Fuel Dashboard"/>
+                </uxap:expandedContent>
+                <uxap:snappedContent>
+                    <FlexBox wrap="Wrap" alignItems="Center">
+                        <Label id="snappedEfficiency" text="" class="mycarSnappedKpi"/>
+                        <Label id="snappedFuelCost"   text="" class="mycarSnappedKpi"/>
+                        <Label id="snappedRunCost"    text="" class="mycarSnappedKpi"/>
+                    </FlexBox>
+                </uxap:snappedContent>
+                <uxap:actions>
+                    <Select id="periodSelect" width="11rem" change=".onPeriodChange" selectedKey="AllTime">
+                        <items>
+                            <core:Item key="AllTime"   text="All Time"/>
+                            <core:Item key="ThisMonth" text="This Month"/>
+                            <core:Item key="LastMonth" text="Last Month"/>
+                            <core:Item key="ThisYear"  text="This Year"/>
+                            <core:Item key="Custom"    text="Custom Range"/>
+                        </items>
+                    </Select>
+                    <Button id="addFillupBtn"
+                        text="Add Fill-up"
+                        icon="sap-icon://add-product"
+                        type="Emphasized"
+                        press=".onAddFillup"/>
+                </uxap:actions>
+            </uxap:ObjectPageDynamicHeaderTitle>
+        </uxap:headerTitle>
+
+        <!-- ── Header Content: KPI cards + optional date range ──── -->
+        <uxap:headerContent>
+            <FlexBox wrap="Wrap" alignItems="Center" class="mycarKpiArea">
+                <VBox class="mycarKpiCard mycarKpiOrange">
+                    <Label text="Avg Fuel Efficiency" class="mycarKpiLabel"/>
+                    <Text id="kpiEfficiency" text="—" class="mycarKpiValue mycarOrangeVal"/>
+                    <Label text="L / 100 km" class="mycarKpiUnit"/>
+                </VBox>
+                <VBox class="mycarKpiCard mycarKpiDBlue">
+                    <Label text="Fuel Cost / km" class="mycarKpiLabel"/>
+                    <Text id="kpiFuelCost" text="—" class="mycarKpiValue mycarDBlueVal"/>
+                    <Label text="$ per km" class="mycarKpiUnit"/>
+                </VBox>
+                <VBox class="mycarKpiCard mycarKpiMBlue">
+                    <Label text="Running Cost / km" class="mycarKpiLabel"/>
+                    <Text id="kpiRunCost" text="—" class="mycarKpiValue mycarMBlueVal"/>
+                    <Label text="$ per km (incl. service)" class="mycarKpiUnit"/>
+                </VBox>
+            </FlexBox>
+            <FlexBox id="customDateBox" visible="false" alignItems="Center" class="mycarCustomDate">
+                <DatePicker id="startDate" placeholder="From" displayFormat="dd/MM/yyyy" valueFormat="yyyy-MM-dd" width="10rem"/>
+                <Label text=" to " class="sapUiSmallMarginBeginEnd"/>
+                <DatePicker id="endDate" placeholder="To" displayFormat="dd/MM/yyyy" valueFormat="yyyy-MM-dd" width="10rem"/>
+                <Button text="Apply" press=".onApplyCustomDate" class="sapUiSmallMarginBegin"/>
+            </FlexBox>
+        </uxap:headerContent>
+
+        <!-- ── Sections ─────────────────────────────────────────── -->
+        <uxap:sections>
+
+            <!-- Fuel Statistics -->
+            <uxap:ObjectPageSection id="statsSection" title="Fuel Statistics" titleUppercase="false">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection title="">
+                        <HBox width="100%" alignItems="Start" wrap="NoWrap" class="mycarStatsRow">
+                            <!-- Stats table (left) -->
+                            <Table id="statsTable"
+                                width="38%"
+                                mode="SingleSelectLeft"
+                                selectionChange=".onStatsRowSelect"
+                                backgroundDesign="Transparent"
+                                class="mycarStatsTable"
+                                items="{statsModel>/rows}">
+                                <columns>
+                                    <Column width="65%"><Text text="Metric"/></Column>
+                                    <Column hAlign="End"><Text text="Value"/></Column>
+                                </columns>
+                                <items>
+                                    <ColumnListItem>
+                                        <cells>
+                                            <Text text="{statsModel>metric}"/>
+                                            <Text text="{statsModel>value}" wrapping="false"/>
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                            <!-- Chart (right) -->
+                            <VBox id="chartContainer" width="62%" class="mycarChartBox">
+                                <Label id="chartTitle" text="" class="mycarChartTitle"/>
+                            </VBox>
+                        </HBox>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+            <!-- Recent Activity -->
+            <uxap:ObjectPageSection id="activitySection" title="Recent Activity" titleUppercase="false">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection title="">
+                        <List id="activityList"
+                            showNoData="true"
+                            noDataText="No activity for the selected period."
+                            showSeparators="Inner"/>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+        </uxap:sections>
+    </uxap:ObjectPageLayout>
+</mvc:View>

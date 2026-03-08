@@ -1,0 +1,71 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form">
+
+    <Dialog id="addFillupDialog" title="Add New Entry" contentWidth="500px" resizable="true">
+        <content>
+            <form:SimpleForm
+                editable="true"
+                layout="ResponsiveGridLayout"
+                labelSpanL="4" labelSpanM="4"
+                emptySpanL="0" columnsL="1" columnsM="1">
+                <form:content>
+
+                    <!-- Common fields -->
+                    <Label text="Type" required="true"/>
+                    <Select id="dlgType" width="100%" change=".onDialogTypeChange">
+                        <items>
+                            <core:Item key="Fuel Record"    text="Fuel Record"/>
+                            <core:Item key="Service Record" text="Service Record"/>
+                            <core:Item key="Repair Record"  text="Repair Record"/>
+                        </items>
+                    </Select>
+
+                    <Label text="Date" required="true"/>
+                    <DatePicker id="dlgDate" displayFormat="dd/MM/yyyy" valueFormat="yyyy-MM-dd" width="100%"/>
+
+                    <Label text="Odometer (km)" required="true"/>
+                    <Input id="dlgOdo" type="Number" placeholder="e.g. 45000"/>
+
+                    <Label text="Total Cost ($)" required="true"/>
+                    <Input id="dlgCost" type="Number" placeholder="e.g. 72.50"/>
+
+                    <!-- Fuel-only fields -->
+                    <Label id="dlgQtyLabel"     text="Quantity (L)"/>
+                    <Input id="dlgQty"          type="Number" placeholder="e.g. 43.5"/>
+
+                    <Label id="dlgDistLabel"    text="Distance (km)"/>
+                    <Input id="dlgDist"         type="Number" placeholder="e.g. 580"/>
+
+                    <Label id="dlgConsLabel"    text="Consumption (km/L)"/>
+                    <Input id="dlgCons"         type="Number" placeholder="Leave blank to compute from dist/qty"/>
+
+                    <Label id="dlgOctaneLabel"  text="Octane"/>
+                    <Input id="dlgOctane"       type="Number" placeholder="e.g. 91"/>
+
+                    <Label id="dlgBrandLabel"   text="Fuel Brand"/>
+                    <Input id="dlgBrand"        placeholder="e.g. Shell"/>
+
+                    <Label id="dlgStationLabel" text="Filling Station"/>
+                    <Input id="dlgStation"      placeholder="e.g. Shell Chatswood"/>
+
+                    <Label id="dlgPartialLabel" text="Partial Fill"/>
+                    <CheckBox id="dlgPartial"/>
+
+                    <Label id="dlgMissedLabel"  text="Missed Fill"/>
+                    <CheckBox id="dlgMissed"/>
+
+                    <!-- Always visible -->
+                    <Label text="Notes"/>
+                    <TextArea id="dlgNotes" rows="2" width="100%" placeholder="Optional notes"/>
+
+                </form:content>
+            </form:SimpleForm>
+        </content>
+        <buttons>
+            <Button text="Save"   type="Emphasized" press=".onSaveFillup"/>
+            <Button text="Cancel" press=".onCancelFillup"/>
+        </buttons>
+    </Dialog>
+</core:FragmentDefinition>
